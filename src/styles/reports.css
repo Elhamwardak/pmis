@@ -1,0 +1,635 @@
+/* Reports Page Styles - Based on reports folder design */
+
+body {
+  background-color: rgba(0, 0, 0, 0.07) !important;
+  color: black;
+  line-height: 25px;
+  font-family: Calibri;
+  font-weight: 400;
+  outline: none;
+  font-size: 20px;
+}
+
+.header-text {
+  color: dodgerblue;
+  font-weight: bold;
+}
+
+.img {
+  filter: drop-shadow(0 0 1px black);
+}
+
+.img-small {
+  width: 50px !important;
+  height: auto;
+}
+
+.container-fluid {
+  background-color: dodgerblue;
+}
+
+/* Header */
+.header {
+  max-height: 100px !important;
+  background-color: dodgerblue !important;
+  box-shadow: 0 0 5px black;
+}
+
+.header .icon-x {
+  font-size: 25px;
+}
+
+.header .nav-link {
+  font-weight: bold;
+  user-select: none;
+  font-size: 18px;
+}
+
+.header .active {
+  border-bottom: 2px solid white;
+  color: white !important;
+}
+
+.header .dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.header .dropdown-item:hover {
+  background: dodgerblue;
+  color: white;
+}
+
+.header .dropdown-item {
+  text-align: center;
+}
+
+.header .nav-item:hover {
+  border-bottom: 2px solid white;
+}
+
+.header .nav-item {
+  padding-top: 20px;
+}
+
+/* Table */
+.part-2 tr {
+  border-bottom: 1px solid black;
+}
+
+.part-2 td {
+  padding: 5px;
+}
+
+.part-2 table {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.07);
+  box-shadow: 0 0 1px black;
+}
+
+.part-2 tbody > tr:hover {
+  background-color: dodgerblue;
+  color: white;
+}
+
+.nav > .active {
+  background-color: dodgerblue;
+  border-radius: 10px;
+  color: white;
+}
+
+.active-cat {
+  background-color: dodgerblue;
+  color: white;
+}
+
+/* Title */
+.title-class {
+  width: 100%;
+  text-align: right !important;
+}
+
+.ul-title {
+  border-right: 1px solid gray;
+  margin-right: 3px;
+}
+
+.title-class:hover,
+.title-class:focus {
+  background-color: dodgerblue;
+  font-weight: bold;
+  color: white !important;
+  border-radius: unset;
+}
+
+.search-header {
+  background-color: #ededed;
+  color: black;
+  font-weight: bold;
+  border: 1px solid dodgerblue;
+}
+
+.nav > button {
+  border: 1px solid black;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+.nav > button:hover {
+  background-color: dodgerblue;
+  color: white !important;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border: 1px solid #ced4da;
+  box-shadow: none;
+}
+
+.active-search {
+  box-shadow: 0 0 5px dodgerblue;
+}
+
+/* Search bar style */
+.btn-search:hover {
+  font-weight: bold;
+  font-size: 30px;
+}
+
+.btn-search {
+  background: dodgerblue;
+  font-size: 20px;
+  width: 80px;
+  border: 0;
+  color: white;
+}
+
+.dropdown-toggle {
+  border-radius: 0 !important;
+}
+
+.radiusLeft {
+  border-bottom-left-radius: 50px !important;
+  border-top-left-radius: 50px !important;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 15px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  border-radius: 10px;
+  background-color: white;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track:hover {
+  background-color: rgba(121, 118, 118, 0.24);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(121, 118, 118, 0.24);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #007ffd;
+  color: gray;
+}
+
+.modal-header {
+  background-color: dodgerblue;
+  border-radius: 10px;
+  box-shadow: 0 0 3px gray;
+  color: white;
+  font-weight: bold;
+}
+
+.modal-header > button {
+  border-color: white !important;
+}
+
+.modal-title {
+  padding-right: 10px;
+  margin-bottom: 10px;
+}
+
+.item {
+  background-color: rgba(0, 0, 0, 0.07);
+  width: 100%;
+  padding: 5px;
+  margin-top: 5px;
+  border-radius: 10px !important;
+}
+
+.item:hover,
+.active-cat {
+  background-color: dodgerblue;
+  color: white !important;
+  cursor: pointer;
+}
+
+#searchResult,
+.btn-tab {
+  line-height: 1.5 !important;
+  border-color: dodgerblue !important;
+}
+
+.record {
+  border-bottom: 1px solid black;
+  text-align: justify;
+  padding: 10px;
+}
+
+.record:hover {
+  background-color: rgba(128, 128, 128, 0.25);
+}
+
+.list-unstyled {
+  padding: 10px !important;
+}
+
+.radius-0 {
+  border-radius: 0 !important;
+}
+
+.btn-info,
+.btn-info:hover {
+  background-color: dodgerblue;
+  color: white;
+}
+
+.outline-info {
+  border-color: dodgerblue !important;
+  color: dodgerblue !important;
+}
+
+p > span {
+  color: dodgerblue;
+}
+
+.search-result {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+.book .cat:hover {
+  background-color: dodgerblue;
+  color: white;
+}
+
+.book .cat {
+  background-color: rgba(0, 0, 0, 0.07);
+  width: 100%;
+  padding: 5px;
+  margin-top: 5px;
+  border-radius: 10px !important;
+}
+
+.page {
+  background-color: dodgerblue;
+  color: white;
+  border-radius: 10px;
+  padding: 5px;
+  margin: 5px;
+}
+
+/* Reports specific styles */
+.sidebar {
+  border-radius: 0;
+  margin-top: 10px;
+}
+
+.list-group-item {
+  border-radius: 0;
+  cursor: pointer;
+  border: 0px;
+  border-bottom: 1px solid gray;
+}
+
+.list-group-item:hover {
+  background-color: #0d6efdcc;
+  color: #fff;
+}
+
+.list-group-item-active {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+.border-menu > li {
+  border-right: 5px solid #0d6efd;
+}
+
+.active {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+/* Button styles */
+.btn-tab.active {
+  background-color: #000;
+  color: #fff;
+}
+
+.nav-item {
+  border-color: #000 !important;
+}
+
+.nav-item:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+.start-0 {
+  left: 10px !important;
+}
+
+/* Table styles */
+.table-bordered {
+  border: 1px solid #dee2e6;
+}
+
+.table-striped-columns > :nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Form styles */
+.form-control {
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #212529;
+  background-color: #fff;
+}
+
+.form-control:focus {
+  border-color: #86b7fe;
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px 12px;
+  padding-right: 2.25rem;
+}
+
+/* Text colors */
+.text-danger {
+  color: #dc3545 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .col-md-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .col-md-9 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+/* Chart container */
+#chart,
+#chart1 {
+  min-height: 410px;
+  width: 100%;
+}
+
+/* RTL support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .form-control {
+  text-align: right;
+}
+
+[dir="rtl"] .table th,
+[dir="rtl"] .table td {
+  text-align: right;
+}
+
+/* Persian Date Picker Styles */
+@keyframes start {
+    from {
+        transform: scale(.5);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@-webkit-keyframes start {
+    from {
+        -webkit-transform: scale(.5);
+    }
+    to {
+        -webkit-transform: scale(1);
+    }
+}
+
+.rtl {
+    direction: rtl;
+}
+
+.pdp-default {
+    position: absolute;    
+    direction: rtl;    
+    color: #555;
+    box-shadow: 1px 1px 8px 1px rgba(0, 0, 0, 0.19);
+    z-index: 99999;
+}
+
+.pdp-default ::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+    background-color: #F5F5F5;
+}
+
+.pdp-default ::-webkit-scrollbar {
+    width: 15px;
+    background-color: #F5F5F5;
+}
+
+.pdp-default ::-webkit-scrollbar-thumb {
+    background-color: #444444;
+}
+
+.pdp-default ::selection {
+    color: #67cdcc;
+}
+
+.pdp-default .pdp-header {
+    background-color: #ffffff;
+    border-top: 2px solid #999;
+    border-left: 1px solid #999;
+    border-right: 1px solid #999;
+    border-bottom: none;   
+    padding: 2px;
+    font-weight: bold;
+}
+
+.pdp-default .yearSelect {
+    overflow-y: auto;
+    direction: ltr;
+}
+
+.pdp-default .monthSelect li.disableMonth, 
+.pdp-default .monthSelect li.disableMonth:hover {
+    color: #bbb;
+    background: #eee;
+    cursor: not-allowed;
+}
+
+.pdp-default .yearSelect, 
+.pdp-default .monthSelect {   
+    font: normal 12px Tahoma;
+    background: #f9f9f9;
+    border: 1px solid #ccc;    
+    list-style: none;
+    position: absolute;
+    padding: 0;
+    width: 99.6%;    
+    text-align: center;    
+    z-index: 9999;    
+    animation: start 0.2s;
+    -webkit-animation: start 0.2s;    
+}
+
+.pdp-default .selected {
+    background: #15a6eb;
+    color: #ffffff;
+}
+
+.pdp-default .yearSelect li, 
+.pdp-default .monthSelect li {
+    padding: 1px;
+    cursor: default;
+    display: inline-table;    
+    text-align: center;       
+    border: 1px dotted #ddd;
+}
+
+.pdp-default .yearSelect li:hover, 
+.pdp-default .monthSelect li:hover {
+    background: #FF9933;
+    color: #ffffff;
+    border-color: #FF7700;
+}
+
+.pdp-default .nextArrow {
+    right: 0;
+}
+
+.pdp-default .prevArrow {
+    left: 0;    
+}
+
+.pdp-default .monthYear {
+    width: 80%;
+    margin: 0 auto;
+    text-align: center;
+    cursor: pointer;
+}
+
+.pdp-default .nextArrow, 
+.pdp-default .prevArrow {
+    cursor: pointer;    
+    position: absolute;
+    top: 1px;
+    padding: 2px;
+}
+
+.pdp-default .nextArrow:hover, 
+.pdp-default .prevArrow:hover {
+    color: #0073ea;
+}
+
+.pdp-default .cell {  
+    display: inline-block;    
+    cursor: default;
+    text-align: center; 
+}
+
+/* Days of the week */
+.pdp-default .dows {  
+    background: #5F5D5D;
+    color: #fff;    
+}
+
+.pdp-default .dow {            
+    font: bold 14px 'helvetica';
+    border: 1px solid #5F5D5D;
+}
+
+.pdp-default .days {
+    background-color: #ffffff;
+    border: 1px solid #999;
+    border-top: none;
+    font: normal 12px Tahoma;   
+}
+
+.pdp-default .day {
+    border: 1px solid #f1f1f1;    
+}
+
+.pdp-default .day:hover {
+    background: #f3f3f3;
+    border: 1px solid #bbb;
+    border-radius: 2px;
+}
+
+.pdp-default .selday, 
+.pdp-default .selday:hover {
+    background: #eadaa6;
+    border-color: #eb5b04;
+}
+
+.pdp-default .friday {
+    color: #f38;   
+}
+
+.pdp-default .today {
+    color: #fff;
+    background: #0073ea;
+}
+
+.pdp-default .today:hover {
+    color: #fff;
+    background: #0073ea;    
+}
+
+.pdp-default .disday, 
+.pdp-default .disday:hover {
+    color: #B7B5B5;
+    background: #F1F1F1;
+    cursor: not-allowed;
+}
+
+.pdp-default .nul {    
+    border: 1px solid #f1f1f1;  
+    background: #f1f1f1;  
+}
+
+.pdp-default .pdp-footer {    
+    background: #999;
+    font: normal 12px Tahoma;   
+    text-align: center;
+    height: 17px;
+}
+
+.pdp-default .pdp-footer .goToday {    
+    color: #f0f0f0;
+    text-decoration: none;    
+}
+
+.pdp-default .pdp-footer .goToday:hover {    
+    color: #ffffff;
+    text-decoration: overline;    
+} 

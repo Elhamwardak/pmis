@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Stream Viewer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .stream-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        video {
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #000;
+        }
+        .controls {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .stream-info {
+            margin: 10px 0;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success {
+            color: #155724;
+            background: #d4edda;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .stream-urls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .url-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        .url-card h4 {
+            margin: 0 0 10px 0;
+            color: #495057;
+        }
+        .url-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎥 Camera Stream Viewer</h1>
+        
+        <div class="controls">
+            <h3>Stream Controls</h3>
+            <button onclick="loadStream('hls')">Load HLS Stream</button>
+            <button onclick="loadStream('flv')">Load FLV Stream</button>
+            <button onclick="loadStream('webrtc')">Load WebRTC Stream</button>
+            <button onclick="testAllStreams()">Test All Streams</button>
+            <button onclick="checkStreamStatus()">Check Stream Status</button>
+        </div>
+
+        <div class="stream-urls">
+            <div class="url-card">
+                <h4>HLS Stream (Recommended)</h4>
+                <input type="text" id="hlsUrl" class="url-input" 
+                       value="http://localhost:8080/live/stream1/index.m3u8" 
+                       placeholder="HLS Stream URL">
+                <button onclick="loadStreamFromInput('hls')">Load HLS</button>
+            </div>
+            
+            <div class="url-card">
+                <h4>FLV Stream</h4>
+                <input type="text" id="flvUrl" class="url-input" 
+                       value="http://localhost:8080/live/stream1.flv" 
+                       placeholder="FLV Stream URL">
+                <button onclick="loadStreamFromInput('flv')">Load FLV</button>
+            </div>
+            
+            <div class="url-card">
+                <h4>WebRTC Stream</h4>
+                <input type="text" id="webrtcUrl" class="url-input" 
+                       value="http://localhost:8080/live/stream1/index.m3u8" 
+                       placeholder="WebRTC Stream URL">
+                <button onclick="loadStreamFromInput('webrtc')">Load WebRTC</button>
+            </div>
+        </div>
+
+        <div id="status" class="stream-info">
+            Status: Ready to load stream
+        </div>
+
+        <div class="stream-container">
+            <video id="videoPlayer" controls autoplay muted>
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <div id="errorContainer"></div>
+    </div>
+
+    <script>
+        const videoPlayer = document.getElementById('videoPlayer');
+        const statusDiv = document.getElementById('status');
+        const errorContainer = document.getElementById('errorContainer');
+
+        // Stream URLs
+        const streams = {
+            hls: 'http://localhost:8080/live/stream1/index.m3u8',
+            flv: 'http://localhost:8080/live/stream1.flv',
+            webrtc: 'http://localhost:8080/live/stream1/index.m3u8'
+        };
+
+        function updateStatus(message, type = 'info') {
+            statusDiv.innerHTML = `Status: ${message}`;
+            statusDiv.className = `stream-info ${type}`;
+        }
+
+        function showError(message) {
+            errorContainer.innerHTML = `<div class="error">❌ ${message}</div>`;
+        }
+
+        function showSuccess(message) {
+            errorContainer.innerHTML = `<div class="success">✅ ${message}</div>`;
+        }
+
+        function clearErrors() {
+            errorContainer.innerHTML = '';
+        }
+
+        function loadStream(type) {
+            clearErrors();
+            updateStatus(`Loading ${type.toUpperCase()} stream...`);
+            
+            const url = streams[type];
+            console.log(`Loading ${type} stream from: ${url}`);
+            
+            // Stop current video
+            videoPlayer.pause();
+            videoPlayer.src = '';
+            
+            // Set new source
+            videoPlayer.src = url;
+            
+            // Add event listeners
+            videoPlayer.onloadstart = () => {
+                updateStatus(`${type.toUpperCase()} stream loading...`, 'success');
+            };
+            
+            videoPlayer.oncanplay = () => {
+                updateStatus(`${type.toUpperCase()} stream ready to play`, 'success');
+                showSuccess(`${type.toUpperCase()} stream loaded successfully!`);
+            };
+            
+            videoPlayer.onerror = (e) => {
+                const error = e.target.error;
+                let errorMessage = `Failed to load ${type.toUpperCase()} stream`;
+                
+                if (error) {
+                    switch (error.code) {
+                        case MediaError.MEDIA_ERR_ABORTED:
+                            errorMessage += ': User aborted';
+                            break;
+                        case MediaError.MEDIA_ERR_NETWORK:
+                            errorMessage += ': Network error';
+                            break;
+                        case MediaError.MEDIA_ERR_DECODE:
+                            errorMessage += ': Decode error';
+                            break;
+                        case MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED:
+                            errorMessage += ': Format not supported';
+                            break;
+                        default:
+                            errorMessage += ': Unknown error';
+                    }
+                }
+                
+                updateStatus(errorMessage, 'error');
+                showError(errorMessage);
+                console.error('Video error:', error);
+            };
+            
+            // Try to play
+            videoPlayer.play().catch(e => {
+                console.error('Play failed:', e);
+                updateStatus(`Auto-play failed: ${e.message}`, 'error');
+            });
+        }
+
+        function loadStreamFromInput(type) {
+            const inputId = `${type}Url`;
+            const input = document.getElementById(inputId);
+            const url = input.value.trim();
+            
+            if (!url) {
+                showError('Please enter a valid URL');
+                return;
+            }
+            
+            streams[type] = url;
+            loadStream(type);
+        }
+
+        async function checkStreamStatus() {
+            clearErrors();
+            updateStatus('Checking stream status...');
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/streams');
+                const data = await response.json();
+                
+                if (data.streams && data.streams.length > 0) {
+                    updateStatus(`Found ${data.streams.length} active stream(s)`, 'success');
+                    showSuccess(`Active streams: ${data.streams.map(s => s.name).join(', ')}`);
+                } else {
+                    updateStatus('No active streams found', 'error');
+                    showError('No streams are currently active. Check if the camera is connected.');
+                }
+            } catch (error) {
+                updateStatus('Failed to check stream status', 'error');
+                showError(`Server error: ${error.message}`);
+            }
+        }
+
+        async function testAllStreams() {
+            clearErrors();
+            updateStatus('Testing all stream formats...');
+            
+            const results = [];
+            
+            for (const [type, url] of Object.entries(streams)) {
+                try {
+                    const response = await fetch(url, { method: 'HEAD' });
+                    results.push({
+                        type: type.toUpperCase(),
+                        url: url,
+                        status: response.ok ? 'Available' : 'Not Available',
+                        statusCode: response.status
+                    });
+                } catch (error) {
+                    results.push({
+                        type: type.toUpperCase(),
+                        url: url,
+                        status: 'Error',
+                        error: error.message
+                    });
+                }
+            }
+            
+            // Display results
+            let resultHtml = '<h4>Stream Test Results:</h4>';
+            results.forEach(result => {
+                const statusClass = result.status === 'Available' ? 'success' : 'error';
+                resultHtml += `<div class="${statusClass}">${result.type}: ${result.status} (${result.url})</div>`;
+            });
+            
+            errorContainer.innerHTML = resultHtml;
+            updateStatus('Stream testing completed', 'success');
+        }
+
+        // Initialize
+        updateStatus('Stream viewer ready');
+        
+        // Auto-check status on load
+        setTimeout(checkStreamStatus, 1000);
+    </script>
+</body>
+</html> 

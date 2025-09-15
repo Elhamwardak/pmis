@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/src/assets/images/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parking-MIS</title>
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+      /* Critical styles for proper rendering */
+      * { box-sizing: border-box; }
+      body { 
+        margin: 0; 
+        padding: 0; 
+        font-family: Calibri;
+        background-color: rgba(0, 0, 0, 0.07);
+        font-size: 20px;
+        line-height: 25px;
+      }
+      html { font-family: Calibri; }
+      
+      /* Exact styles from admin design */
+      .list-group-item {
+        border-radius: 0;
+        cursor: pointer;
+        border: 0px;
+        border-bottom: 1px solid gray;
+      }
+      
+      .list-group-item:hover {
+        background-color: #0d6efdcc;
+        color: #fff;
+      }
+      
+      .sidebar {
+        border-radius: 0;
+        margin-top: 10px;
+      }
+      
+      .border-menu > li {
+        border-right: 5px solid #0d6efd;
+      }
+      
+      .btn-tab.active {
+        background-color: #000;
+        color: #fff;
+      }
+      
+      .nav-item {
+        border-color: #000 !important;
+      }
+      
+      .nav-item:hover {
+        background-color: #000;
+        color: #fff;
+      }
+      
+      .start-0 {
+        left: 10px !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

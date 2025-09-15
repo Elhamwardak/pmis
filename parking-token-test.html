@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Token Test - XP-80C XPrinter</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .printer-info {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+        
+        .test-section h2 {
+            margin-top: 0;
+            color: #555;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .preview {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            font-family: monospace;
+            white-space: pre-wrap;
+            font-size: 12px;
+        }
+        
+        .car-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .car-type-btn {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .car-type-btn:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .car-type-btn.selected {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        
+        .device-list {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Parking Token Test - XP-80C XPrinter</h1>
+        
+        <div class="printer-info">
+            <strong>🖨️ XP-80C Printer Setup:</strong><br>
+            • Make sure XP-80C driver is installed<br>
+            • Connect printer via USB cable<br>
+            • Ensure printer is powered on and ready<br>
+            • Paper should be loaded in the printer
+        </div>
+        
+        <!-- Device Detection -->
+        <div class="test-section">
+            <h2>🔍 تشخیص دستگاه</h2>
+            <p>تشخیص دستگاه‌های USB متصل:</p>
+            <button onclick="detectDevices()">تشخیص دستگاه‌ها</button>
+            <div id="deviceList" class="device-list" style="display: none;"></div>
+        </div>
+        
+        <!-- Connection Test -->
+        <div class="test-section">
+            <h2>🔌 اتصال به پرینتر XP-80C</h2>
+            <p>تست اتصال به پرینتر XP-80C:</p>
+            <button onclick="testConnection()">تست اتصال</button>
+            <div id="connectionStatus" class="status" style="display: none;"></div>
+        </div>
+        
+        <!-- Quick Test -->
+        <div class="test-section">
+            <h2>⚡ تست سریع</h2>
+            <p>یک تست سریع با داده‌های پیش‌فرض:</p>
+            <button onclick="quickTest()">تست سریع</button>
+            <div id="quickTestStatus" class="status" style="display: none;"></div>
+        </div>
+        
+        <!-- Custom Token Test -->
+        <div class="test-section">
+            <h2>🎫 تست توکن سفارشی</h2>
+            <p>ایجاد توکن پارکینگ با اطلاعات سفارشی:</p>
+            
+            <div class="form-group">
+                <label for="tokenCode">کد توکن:</label>
+                <input type="text" id="tokenCode" value="TKN001" placeholder="کد توکن">
+            </div>
+            
+            <div class="form-group">
+                <label for="plateNumber">شماره پلیت:</label>
+                <input type="text" id="plateNumber" value="KBL-123" placeholder="شماره پلیت">
+            </div>
+            
+            <div class="form-group">
+                <label>نوع موتر:</label>
+                <div class="car-types">
+                    <div class="car-type-btn selected" data-type="تکسی" data-fee="50">تکسی (50 افغانی)</div>
+                    <div class="car-type-btn" data-type="موتر شخصی" data-fee="30">موتر شخصی (30 افغانی)</div>
+                    <div class="car-type-btn" data-type="موتر تجارتی" data-fee="100">موتر تجارتی (100 افغانی)</div>
+                    <div class="car-type-btn" data-type="موترسایکل" data-fee="20">موترسایکل (20 افغانی)</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="entryTime">زمان ورود:</label>
+                <input type="datetime-local" id="entryTime" value="">
+            </div>
+            
+            <button onclick="printCustomToken()">چاپ توکن</button>
+            <div id="customTokenStatus" class="status" style="display: none;"></div>
+        </div>
+        
+        <!-- Preview Section -->
+        <div class="test-section">
+            <h2>👀 پیش‌نمایش</h2>
+            <button onclick="generatePreview()">تولید پیش‌نمایش</button>
+            <div id="preview" class="preview" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- XP-80C Specific XPrinter Script -->
+    <script>
+        class XP80CPrinter {
+            constructor() {
+                this.device = null;
+                this.isConnected = false;
+            }
+
+            // XP-80C specific ESC/POS Commands
+            static COMMANDS = {
+                INIT: '\x1B\x40',           // Initialize printer
+                ALIGN_LEFT: '\x1B\x61\x00', // Left alignment
+                ALIGN_CENTER: '\x1B\x61\x01', // Center alignment
+                ALIGN_RIGHT: '\x1B\x61\x02', // Right alignment
+                BOLD_ON: '\x1B\x45\x01',    // Bold on
+                BOLD_OFF: '\x1B\x45\x00',   // Bold off
+                DOUBLE_HEIGHT: '\x1B\x21\x10', // Double height
+                NORMAL_HEIGHT: '\x1B\x21\x00', // Normal height
+                DOUBLE_WIDTH: '\x1B\x21\x20', // Double width
+                NORMAL_WIDTH: '\x1B\x21\x00', // Normal width
+                UNDERLINE_ON: '\x1B\x2D\x01', // Underline on
+                UNDERLINE_OFF: '\x1B\x2D\x00', // Underline off
+                FEED_LINE: '\x0A',           // Feed one line
+                FEED_PAPER: '\x1B\x4A\x40',  // Feed paper
+                CUT_PAPER: '\x1B\x69',       // Cut paper
+                CUT_PARTIAL: '\x1B\x6D',     // Partial cut
+                NEW_LINE: '\x0D\x0A'         // New line
+            };
+
+            // Connect to XP-80C via WebUSB
+            async connect() {
+                try {
+                    console.log('🔌 Connecting to XP-80C...');
+                    
+                    if (!navigator.usb) {
+                        console.error('❌ WebUSB not supported in this browser');
+                        return false;
+                    }
+
+                    // Request USB device - XP-80C specific vendor IDs
+                    this.device = await navigator.usb.requestDevice({
+                        filters: [
+                            { vendorId: 0x1fc9 }, // XPrinter vendor ID
+                            { vendorId: 0x0483 }, // Alternative XPrinter vendor ID
+                            { vendorId: 0x04b8 }, // Epson vendor ID (some XPrinters use this)
+                            { vendorId: 0x6868 }, // XP-80C specific vendor ID
+                            { vendorId: 0x0416 }, // Another common XPrinter vendor ID
+                            { vendorId: 0x03f0 }, // HP vendor ID (some XPrinters)
+                            { vendorId: 0x0483 }, // STMicroelectronics
+                        ]
+                    });
+
+                    console.log('📱 Found device:', this.device.productName);
+                    console.log('🔧 Vendor ID:', this.device.vendorId);
+                    console.log('🔧 Product ID:', this.device.productId);
+                    
+                    // Open device
+                    await this.device.open();
+                    await this.device.selectConfiguration(1);
+                    await this.device.claimInterface(0);
+                    
+                    this.isConnected = true;
+                    console.log('✅ Connected to XP-80C');
+                    return true;
+                } catch (error) {
+                    console.error('❌ Failed to connect to XP-80C:', error);
+                    return false;
+                }
+            }
+
+            // Send data to printer
+            async sendData(data) {
+                if (!this.isConnected || !this.device) {
+                    console.error('❌ Not connected to XP-80C');
+                    return false;
+                }
+
+                try {
+                    // Convert string to Uint8Array
+                    const encoder = new TextEncoder();
+                    const dataArray = encoder.encode(data);
+                    
+                    // Send data to printer
+                    await this.device.transferOut(1, dataArray);
+                    
+                    console.log('✅ Data sent to XP-80C');
+                    return true;
+                } catch (error) {
+                    console.error('❌ Failed to send data:', error);
+                    return false;
+                }
+            }
+
+            // Print receipt
+            async printReceipt(carData, carTypeName, carTypeFee) {
+                try {
+                    console.log('🖨️ Printing receipt via XP-80C...');
+                    
+                    // Connect to printer
+                    const connected = await this.connect();
+                    if (!connected) {
+                        console.error('❌ Could not connect to XP-80C');
+                        return false;
+                    }
+
+                    // Create receipt content with ESC/POS commands
+                    const receipt = this.createReceipt(carData, carTypeName, carTypeFee);
+                    
+                    // Send to printer
+                    const success = await this.sendData(receipt);
+                    
+                    // Close connection
+                    if (this.device) {
+                        await this.device.close();
+                        this.isConnected = false;
+                    }
+                    
+                    return success;
+                } catch (error) {
+                    console.error('❌ Print error:', error);
+                    return false;
+                }
+            }
+
+            // Create receipt with ESC/POS commands for XP-80C
+            createReceipt(carData, carTypeName, carTypeFee) {
+                const cmd = XP80CPrinter.COMMANDS;
+                
+                let receipt = '';
+                
+                // Initialize printer
+                receipt += cmd.INIT;
+                
+                // Header
+                receipt += cmd.ALIGN_CENTER;
+                receipt += cmd.DOUBLE_HEIGHT;
+                receipt += 'سیستم پارکینگ\n';
+                receipt += cmd.NORMAL_HEIGHT;
+                receipt += 'Parking Management System\n';
+                receipt += `${new Date().toLocaleDateString('fa-IR')}\n`;
+                receipt += cmd.FEED_LINE;
+                
+                // Car details
+                receipt += cmd.ALIGN_LEFT;
+                receipt += `کد پارکینگ: ${carData.code}\n`;
+                receipt += `نوع موتر: ${carTypeName}\n`;
+                receipt += `شماره پلیت: ${carData.plate_number || 'N/A'}\n`;
+                receipt += `زمان ورود: ${new Date(carData.created_at).toLocaleString('fa-IR')}\n`;
+                receipt += cmd.FEED_LINE;
+                
+                // Rate information
+                receipt += cmd.ALIGN_CENTER;
+                receipt += 'نرخ پارکینگ\n';
+                receipt += `${carTypeName}: ${carTypeFee} افغانی / ساعت\n`;
+                receipt += '* نرخ بر اساس نوع موتر محاسبه می‌شود\n';
+                receipt += cmd.FEED_LINE;
+                
+                // Warning
+                receipt += '⚠️ این رسید را نگه دارید\n';
+                receipt += 'Keep this receipt safe\n';
+                receipt += cmd.FEED_LINE;
+                
+                // QR Code placeholder
+                receipt += `[QR Code: ${carData.code}]\n`;
+                receipt += cmd.FEED_LINE;
+                
+                // Footer
+                receipt += 'با تشکر از انتخاب ما\n';
+                receipt += 'Thank you for choosing us\n';
+                receipt += `${new Date().toLocaleTimeString('fa-IR')}\n`;
+                receipt += cmd.FEED_LINE;
+                
+                // Cut paper
+                receipt += cmd.CUT_PAPER;
+                
+                return receipt;
+            }
+
+            // Test print
+            async testPrint() {
+                const testData = {
+                    code: 'TEST001',
+                    plate_number: 'TEST-123',
+                    car_type_id: 1,
+                    created_at: new Date().toISOString()
+                };
+                
+                return await this.printReceipt(testData, 'تکسی', 50);
+            }
+        }
+
+        // Create global instance
+        window.xp80cPrinter = new XP80CPrinter();
+
+        // Set default entry time to now
+        document.getElementById('entryTime').value = new Date().toISOString().slice(0, 16);
+        
+        // Car type selection
+        document.querySelectorAll('.car-type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.car-type-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+        
+        // Detect USB devices
+        async function detectDevices() {
+            const deviceListDiv = document.getElementById('deviceList');
+            deviceListDiv.style.display = 'block';
+            deviceListDiv.innerHTML = '🔍 Scanning for USB devices...';
+            
+            try {
+                if (!navigator.usb) {
+                    deviceListDiv.innerHTML = '❌ WebUSB not supported in this browser';
+                    return;
+                }
+                
+                const devices = await navigator.usb.getDevices();
+                if (devices.length === 0) {
+                    deviceListDiv.innerHTML = '❌ No USB devices found. Please connect your XP-80C printer and try again.';
+                    return;
+                }
+                
+                let deviceInfo = '📱 Found USB devices:\n\n';
+                devices.forEach((device, index) => {
+                    deviceInfo += `${index + 1}. ${device.productName || 'Unknown Device'}\n`;
+                    deviceInfo += `   Vendor ID: 0x${device.vendorId.toString(16).toUpperCase()}\n`;
+                    deviceInfo += `   Product ID: 0x${device.productId.toString(16).toUpperCase()}\n`;
+                    deviceInfo += `   Manufacturer: ${device.manufacturerName || 'Unknown'}\n`;
+                    deviceInfo += `   Serial Number: ${device.serialNumber || 'N/A'}\n\n`;
+                });
+                
+                deviceListDiv.innerHTML = deviceInfo;
+            } catch (error) {
+                deviceListDiv.innerHTML = `❌ Error scanning devices: ${error.message}`;
+            }
+        }
+        
+        // Test connection
+        async function testConnection() {
+            const statusDiv = document.getElementById('connectionStatus');
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status info';
+            statusDiv.textContent = '🔌 در حال اتصال به پرینتر XP-80C...';
+            
+            try {
+                const success = await window.xp80cPrinter.connect();
+                if (success) {
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = '✅ اتصال موفق! پرینتر XP-80C آماده است.';
+                } else {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '❌ اتصال ناموفق. لطفاً پرینتر XP-80C را بررسی کنید.';
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ خطا: ${error.message}`;
+            }
+        }
+        
+        // Quick test
+        async function quickTest() {
+            const statusDiv = document.getElementById('quickTestStatus');
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status info';
+            statusDiv.textContent = '🖨️ در حال چاپ تست...';
+            
+            try {
+                const success = await window.xp80cPrinter.testPrint();
+                if (success) {
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = '✅ تست موفق! توکن چاپ شد.';
+                } else {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '❌ تست ناموفق. لطفاً اتصال را بررسی کنید.';
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ خطا: ${error.message}`;
+            }
+        }
+        
+        // Print custom token
+        async function printCustomToken() {
+            const statusDiv = document.getElementById('customTokenStatus');
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status info';
+            statusDiv.textContent = '🖨️ در حال چاپ توکن سفارشی...';
+            
+            try {
+                const code = document.getElementById('tokenCode').value;
+                const plateNumber = document.getElementById('plateNumber').value;
+                const entryTime = document.getElementById('entryTime').value;
+                const selectedCarType = document.querySelector('.car-type-btn.selected');
+                const carTypeName = selectedCarType.dataset.type;
+                const carTypeFee = parseInt(selectedCarType.dataset.fee);
+                
+                const carData = {
+                    code: code,
+                    plate_number: plateNumber,
+                    created_at: new Date(entryTime).toISOString()
+                };
+                
+                const success = await window.xp80cPrinter.printReceipt(carData, carTypeName, carTypeFee);
+                
+                if (success) {
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = '✅ توکن سفارشی چاپ شد!';
+                } else {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '❌ چاپ ناموفق. لطفاً اتصال را بررسی کنید.';
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ خطا: ${error.message}`;
+            }
+        }
+        
+        // Generate preview
+        function generatePreview() {
+            const previewDiv = document.getElementById('preview');
+            const code = document.getElementById('tokenCode').value;
+            const plateNumber = document.getElementById('plateNumber').value;
+            const entryTime = document.getElementById('entryTime').value;
+            const selectedCarType = document.querySelector('.car-type-btn.selected');
+            const carTypeName = selectedCarType.dataset.type;
+            const carTypeFee = selectedCarType.dataset.fee;
+            
+            const preview = `
+┌─────────────────────────────────────┐
+│           سیستم پارکینگ              │
+│      Parking Management System      │
+│        ${new Date().toLocaleDateString('fa-IR')}        │
+│                                     │
+│ کد پارکینگ: ${code.padEnd(20)} │
+│ نوع موتر: ${carTypeName.padEnd(25)} │
+│ شماره پلیت: ${plateNumber.padEnd(20)} │
+│ زمان ورود: ${new Date(entryTime).toLocaleString('fa-IR').padEnd(20)} │
+│                                     │
+│           نرخ پارکینگ               │
+│ ${carTypeName}: ${carTypeFee} افغانی / ساعت │
+│ * نرخ بر اساس نوع موتر محاسبه می‌شود │
+│                                     │
+│ ⚠️ این رسید را نگه دارید           │
+│ Keep this receipt safe              │
+│                                     │
+│ [QR Code: ${code}]                 │
+│                                     │
+│ با تشکر از انتخاب ما                │
+│ Thank you for choosing us           │
+│ ${new Date().toLocaleTimeString('fa-IR')} │
+└─────────────────────────────────────┘
+            `;
+            
+            previewDiv.textContent = preview;
+            previewDiv.style.display = 'block';
+        }
+        
+        // Auto-generate preview when form changes
+        document.addEventListener('input', generatePreview);
+        document.addEventListener('change', generatePreview);
+        
+        // Initial preview
+        generatePreview();
+        
+        console.log('🔧 XP-80C Printer module loaded!');
+        console.log('📋 Available functions:');
+        console.log('- testConnection() - Test XP-80C connection');
+        console.log('- quickTest() - Quick test print');
+        console.log('- xp80cPrinter.printReceipt(carData, carTypeName, carTypeFee) - Print receipt');
+        console.log('- xp80cPrinter.connect() - Connect to XP-80C');
+    </script>
+</body>
+</html> 

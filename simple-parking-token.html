@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Parking Token - Print Test</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        .car-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .car-type-btn {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .car-type-btn:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .car-type-btn.selected {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        
+        .token-preview {
+            margin-top: 30px;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            line-height: 1.2;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .token-header {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+        
+        .token-details {
+            text-align: right;
+            margin: 8px 0;
+            font-size: 9px;
+        }
+        
+        .token-details div {
+            margin: 2px 0;
+        }
+        
+        .token-footer {
+            margin-top: 8px;
+            border-top: 1px solid #ccc;
+            padding-top: 5px;
+            font-size: 8px;
+        }
+        
+        @media print {
+            body, html {
+                background: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            
+            .container {
+                all: unset;
+                display: block;
+                margin: 0;
+                padding: 0;
+                background: none;
+                box-shadow: none;
+                border: none;
+            }
+            
+            .token-preview {
+                display: block !important;
+                border: none;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                font-size: 8px;
+            }
+            
+            .form-group, button, label, input, .car-types {
+                display: none !important;
+            }
+            
+            /* Hide everything except the token-preview */
+            body > *:not(.container) {
+                display: none !important;
+            }
+            .container > *:not(.token-preview) {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-group">
+            <label for="tokenCode">کد توکن:</label>
+            <input type="text" id="tokenCode" value="TKN001" placeholder="کد توکن">
+        </div>
+        
+        <div class="form-group">
+            <label for="plateNumber">شماره پلیت:</label>
+            <input type="text" id="plateNumber" value="KBL-123" placeholder="شماره پلیت">
+        </div>
+        
+        <div class="form-group">
+            <label>نوع موتر:</label>
+            <div class="car-types">
+                <div class="car-type-btn selected" data-type="تکسی" data-fee="50">تکسی (50 افغانی)</div>
+                <div class="car-type-btn" data-type="موتر شخصی" data-fee="30">موتر شخصی (30 افغانی)</div>
+                <div class="car-type-btn" data-type="موتر تجارتی" data-fee="100">موتر تجارتی (100 افغانی)</div>
+                <div class="car-type-btn" data-type="موترسایکل" data-fee="20">موترسایکل (20 افغانی)</div>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="entryTime">زمان ورود:</label>
+            <input type="datetime-local" id="entryTime" value="">
+        </div>
+        
+        <div style="text-align: center; margin: 20px 0;">
+            <button onclick="printToken()">🖨️ چاپ توکن</button>
+        </div>
+        
+        <!-- Token Preview -->
+        <div class="token-preview" id="tokenPreview">
+            <div class="token-header">
+                سیستم پارکینگ<br>
+                Parking Management System
+            </div>
+            
+            <div class="token-details">
+                <div><strong>کد پارکینگ:</strong> <span id="previewCode">TKN001</span></div>
+                <div><strong>نوع موتر:</strong> <span id="previewCarType">تکسی</span></div>
+                <div><strong>شماره پلیت:</strong> <span id="previewPlate">KBL-123</span></div>
+                <div><strong>زمان ورود:</strong> <span id="previewTime">2024-01-01 12:00</span></div>
+                <div><strong>نرخ:</strong> <span id="previewFee">50 افغانی / ساعت</span></div>
+            </div>
+            
+            <div style="margin: 2px 0; padding: 2px; background: #f8f9fa; border-radius: 1px; font-size: 8px;">
+                ⚠️ این رسید را نگه دارید<br>
+                Keep this receipt safe
+            </div>
+            
+            <div style="margin: 2px 0; padding: 2px; border: 1px dashed #ccc; font-size: 8px;">
+                [QR Code: <span id="previewQR">TKN001</span>]
+            </div>
+            
+            <div class="token-footer">
+                با تشکر از انتخاب ما<br>
+                Thank you for choosing us<br>
+                <span id="previewCurrentTime">2024-01-01 12:00:00</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set default entry time to now
+        document.getElementById('entryTime').value = new Date().toISOString().slice(0, 16);
+        
+        // Car type selection
+        document.querySelectorAll('.car-type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.car-type-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                updatePreview();
+            });
+        });
+        
+        // Update preview when form changes
+        document.addEventListener('input', updatePreview);
+        document.addEventListener('change', updatePreview);
+        
+        // Update preview function
+        function updatePreview() {
+            const code = document.getElementById('tokenCode').value;
+            const plateNumber = document.getElementById('plateNumber').value;
+            const entryTime = document.getElementById('entryTime').value;
+            const selectedCarType = document.querySelector('.car-type-btn.selected');
+            const carTypeName = selectedCarType.dataset.type;
+            const carTypeFee = selectedCarType.dataset.fee;
+            
+            document.getElementById('previewCode').textContent = code;
+            document.getElementById('previewCarType').textContent = carTypeName;
+            document.getElementById('previewPlate').textContent = plateNumber;
+            document.getElementById('previewTime').textContent = entryTime ? new Date(entryTime).toLocaleString('fa-IR') : 'N/A';
+            document.getElementById('previewFee').textContent = `${carTypeFee} افغانی / ساعت`;
+            document.getElementById('previewQR').textContent = code;
+            document.getElementById('previewCurrentTime').textContent = new Date().toLocaleString('fa-IR');
+        }
+        
+        // Print function
+        function printToken() {
+            updatePreview();
+            window.print();
+        }
+        
+        // Initial preview
+        updatePreview();
+    </script>
+</body>
+</html> 

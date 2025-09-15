@@ -1,0 +1,13 @@
+.tooltip-search {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: #fffbe6;
+  color: #856404;
+  border: 1px solid #ffeeba;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 14px;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+} 
